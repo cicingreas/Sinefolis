@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Sinéfolis Cinemas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Feedback Page Specific Styles */
+        .feedback-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('images/customer-service.jpg') no-repeat center center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-color);
+            margin-top: 60px;
+        }
+        
+        .feedback-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .feedback-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--body-font);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .rating-stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+        
+        .rating-stars input {
+            display: none;
+        }
+        
+        .rating-stars label {
+            cursor: pointer;
+            font-size: 25px;
+            color: #ddd;
+            padding: 5px;
+        }
+        
+        .rating-stars label:before {
+            content: '\f005';
+            font-family: 'Font Awesome 5 Free';
+        }
+        
+        .rating-stars input:checked ~ label {
+            color: var(--accent-color);
+        }
+        
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: var(--accent-color);
+        }
+        
+        .feedback-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .feedback-type {
+            padding: 8px 15px;
+            background-color: #f5f5f5;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .feedback-type.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .feedback-message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .feedback-form-container {
+                padding: 30px 15px;
+            }
+            
+            .feedback-types {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <h1>Sinéfolis</h1>
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="now-showing.html">Now Showing</a></li>
+                    <li><a href="promo.html">Promos</a></li>
+                    <li><a href="cinemas.html">Cinemas</a></li>
+                    <li><a href="feedback.html" class="active">Feedback</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Feedback Banner Section -->
+    <section class="feedback-banner">
+        <div class="container">
+            <h2>Share Your Experience</h2>
+            <p>Your feedback helps us improve our services and create better movie experiences for everyone.</p>
+        </div>
+    </section>
+
+    <!-- Feedback Form Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="feedback-form-container">
+                <form class="feedback-form" id="feedbackForm">
+                    <h2>Send Us Your Feedback</h2>
+                    
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cinema">Select Cinema Location</label>
+                        <select id="cinema" class="form-control" required>
+                            <option value="" disabled selected>Choose a cinema location</option>
+                            <option value="jakarta-central">Jakarta Central</option>
+                            <option value="jakarta-selatan">Jakarta Selatan</option>
+                            <option value="bandung">Bandung</option>
+                            <option value="surabaya">Surabaya</option>
+                            <option value="bali">Bali</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What type of feedback would you like to share?</label>
+                        <div class="feedback-types">
+                            <div class="feedback-type" data-type="general">General</div>
+                            <div class="feedback-type" data-type="cinema">Cinema Experience</div>
+                            <div class="feedback-type" data-type="customer">Customer Service</div>
+                            <div class="feedback-type" data-type="food">Food & Beverages</div>
+                            <div class="feedback-type" data-type="website">Website Experience</div>
+                        </div>
+                        <input type="hidden" id="feedbackType" name="feedbackType" value="general">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Rate your overall experience</label>
+                        <div class="rating-stars">
+                            <input type="radio" name="rating" id="star5" value="5">
+                            <label for="star5"></label>
+                            <input type="radio" name="rating" id="star4" value="4">
+                            <label for="star4"></label>
+                            <input type="radio" name="rating" id="star3" value="3">
+                            <label for="star3"></label>
+                            <input type="radio" name="rating" id="star2" value="2">
+                            <label for="star2"></label>
+                            <input type="radio" name="rating" id="star1" value="1">
+                            <label for="star1"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="Please share your feedback here..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Feedback</button>
+                    </div>
+                    
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> How long will it take to process my feedback?</h3>
+                    <p>We aim to review all feedback within 2-3 business days. For urgent matters, please contact our customer service directly.</p>
+                </div>
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> Will I receive a response to my feedback?</h3>
+                    <p>If you've provided your email address, our team will reach out to you regarding your feedback, especially if it requires further action.</p>
+                </div>
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> Is my feedback anonymous?</h3>
+                    <p>Your feedback is confidential but not anonymous unless you choose not to provide your personal information.</p>
+                </div>
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> Can I provide feedback about a specific movie?</h3>
+                    <p>Yes! Please mention the movie title in your message and select "Cinema Experience" as your feedback type.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sinéfolis Cinemas</h3>
+                    <p>Premium movie experiences with cutting-edge technology and luxurious comfort.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="now-showing.html">Now Showing</a></li>
+                        <li><a href="promo.html">Promos</a></li>
+                        <li><a href="cinemas.html">Cinemas</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Cineplex No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@sinefolis.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2025</span> Sinéfolis Cinemas. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script>
+        // Feedback Form JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get form elements
+            const feedbackForm = document.getElementById('feedbackForm');
+            const feedbackTypes = document.querySelectorAll('.feedback-type');
+            const feedbackTypeInput = document.getElementById('feedbackType');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            
+            // Add click event to feedback type buttons
+            feedbackTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    feedbackTypes.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    // Set the value to hidden input
+                    feedbackTypeInput.value = this.dataset.type;
+                });
+            });
+            
+            // Set the first feedback type as active by default
+            feedbackTypes[0].classList.add('active');
+            
+            // Handle form submission
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const cinema = document.getElementById('cinema').value;
+                const message = document.getElementById('message').value.trim();
+                const rating = document.querySelector('input[name="rating"]:checked');
+                
+                // Validate rating
+                if (!rating) {
+                    showMessage('Please rate your experience', 'error');
+                    return;
+                }
+                
+                // In a real application, you would send this data to the server
+                // For this example, we'll just simulate a successful submission
+                
+                // Show success message
+                showMessage('Thank you for your feedback! We appreciate your input and will use it to improve our services.', 'success');
+                
+                // Reset form
+                feedbackForm.reset();
+                feedbackTypes.forEach(btn => btn.classList.remove('active'));
+                feedbackTypes[0].classList.add('active');
+                feedbackTypeInput.value = 'general';
+            });
+            
+            // Function to show message
+            function showMessage(text, type) {
+                feedbackMessage.textContent = text;
+                feedbackMessage.className = 'feedback-message ' + type;
+                feedbackMessage.style.display = 'block';
+                
+                // Scroll to message
+                feedbackMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    feedbackMessage.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

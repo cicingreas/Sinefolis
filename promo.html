@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotions | Sinéfolis Cinemas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to promo page */
+        .promo-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('images/promo-banner.jpg') no-repeat center center/cover;
+            height: 50vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            color: var(--light-color);
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .promo-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .promo-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .promo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .promo-card:hover .promo-img img {
+            transform: scale(1.05);
+        }
+
+        .promo-content {
+            padding: 25px;
+        }
+
+        .promo-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .promo-period {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            font-family: var(--heading-font);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray-color);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        @media screen and (max-width: 768px) {
+            .promo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <h1>Sinéfolis</h1>
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="now-showing.html">Now Showing</a></li>
+                    <li><a href="promo.html" class="active">Promos</a></li>
+                    <li><a href="cinemas.html">Cinemas</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Promo Banner Section -->
+    <section class="promo-banner">
+        <div class="container">
+            <div class="promo-banner-content">
+                <h2>Special Offers & Promotions</h2>
+                <p>Discover incredible deals and exclusive offers at Sinéfolis Cinemas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="promotions">
+        <div class="container">
+            <h2 class="section-title">Current Promotions</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-filter="all">All Promotions</button>
+                <button class="tab-btn" data-filter="ticket">Tickets</button>
+                <button class="tab-btn" data-filter="food">Food & Beverages</button>
+                <button class="tab-btn" data-filter="member">Members Only</button>
+            </div>
+            
+            <div class="promo-grid">
+                <!-- Promo Card 1 -->
+                <div class="promo-card" data-category="ticket">
+                    <div class="promo-img">
+                        <img src="images/halfprize.jpg" alt="Half Price Tuesdays">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Until Aug 31, 2025</span>
+                        <h3 class="promo-title">Half Price Tuesdays</h3>
+                        <p>Enjoy 50% off all movie tickets every Tuesday. Valid for all showtimes and movies.</p>
+                        <a href="promo-detail.html?id=half-price" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Promo Card 2 -->
+                <div class="promo-card" data-category="food">
+                    <div class="promo-img">
+                        <img src="images/combodeals.jpg" alt="Combo Deals">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Ongoing</span>
+                        <h3 class="promo-title">Popcorn & Soda Combo</h3>
+                        <p>Get a large popcorn and soda combo for just Rp 65.000. Perfect for movie nights!</p>
+                        <a href="promo-detail.html?id=combo" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Promo Card 3 -->
+                <div class="promo-card" data-category="member">
+                    <div class="promo-img">
+                        <img src="images/memberpromo.jpg" alt="Members Day">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Every Thursday</span>
+                        <h3 class="promo-title">Members Day Special</h3>
+                        <p>Exclusive for members: Get 2 tickets for the price of 1 every Thursday. Plus free popcorn upgrade!</p>
+                        <a href="promo-detail.html?id=members-day" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Promo Card 4 -->
+                <div class="promo-card" data-category="ticket">
+                    <div class="promo-img">
+                        <img src="images/earlybird.jpg" alt="Early Bird">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Daily</span>
+                        <h3 class="promo-title">Early Bird Special</h3>
+                        <p>25% off all tickets for screenings before 12:00 PM. Start your day with a great movie!</p>
+                        <a href="promo-detail.html?id=early-bird" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Promo Card 5 -->
+                <div class="promo-card" data-category="member">
+                    <div class="promo-img">
+                        <img src="images/birthday.jpg" alt="Birthday Promo">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Ongoing</span>
+                        <h3 class="promo-title">Birthday Celebration</h3>
+                        <p>Free ticket on your birthday month! Members only - show your ID to claim.</p>
+                        <a href="promo-detail.html?id=birthday" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Promo Card 6 -->
+                <div class="promo-card" data-category="food">
+                    <div class="promo-img">
+                        <img src="images/dinner.jpg" alt="Dinner Combo">
+                    </div>
+                    <div class="promo-content">
+                        <span class="promo-period">Weekends Only</span>
+                        <h3 class="promo-title">Dinner & Movie Package</h3>
+                        <p>Complete meal box with your choice of drink and a regular ticket at a special price.</p>
+                        <a href="promo-detail.html?id=dinner-package" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <h2>Stay Updated</h2>
+                    <p>Subscribe to our newsletter for exclusive promotions and early access to special offers.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="form-group">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sinéfolis Cinemas</h3>
+                    <p>Premium movie experiences with cutting-edge technology and luxurious comfort.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="now-showing.html">Now Showing</a></li>
+                        <li><a href="promo.html">Promos</a></li>
+                        <li><a href="cinema.html">Cinemas</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Cineplex No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@sinefolis.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2025</span> Sinéfolis Cinemas. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script>
+        // Simple tab filtering for promotions
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const promoCards = document.querySelectorAll('.promo-card');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get filter value
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Show/hide cards based on filter
+                    promoCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

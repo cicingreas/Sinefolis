@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now Showing | Sinéfolis Cinemas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Additional styles for now-showing page */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('images/nowshowing-banner.jpg') no-repeat center center/cover;
+            color: var(--light-color);
+            padding: 150px 0 120px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        
+        .filter-container {
+            background-color: var(--dark-color);
+            padding: 20px 0;
+        }
+        
+        .filter-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-box {
+            flex-grow: 1;
+            background-color: var(--light-color);
+            border-radius: 4px;
+            padding: 10px 15px;
+            min-width: 150px;
+        }
+        
+        select {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 5px 0;
+            font-family: var(--body-font);
+            font-size: 1rem;
+        }
+        
+        .search-box {
+            flex-grow: 2;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-family: var(--body-font);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .movie-item {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .movie-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .movie-poster {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .movie-item:hover .movie-poster img {
+            transform: scale(1.05);
+        }
+        
+        .movie-labels {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            display: flex;
+            gap: 8px;
+        }
+        
+        .movie-label {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .movie-details {
+            padding: 20px;
+        }
+        
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .movie-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .movie-info {
+            display: inline-block;
+            color: var(--gray-color);
+        }
+        
+        .movie-info i {
+            margin-right: 5px;
+        }
+        
+        .movie-description {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clam: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .showtimes {
+            padding: 15px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .showtimes-title {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .time-slot {
+            background-color: rgba(229, 9, 20, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            gap: 10px;
+        }
+        
+        .page-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover, .page-link.active {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .filter-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                order: -1;
+            }
+            
+            .movie-poster {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <h1>Sinéfolis</h1>
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="now-showing.html" class="active">Now Showing</a></li>
+                    <li><a href="promo.html">Promos</a></li>
+                    <li><a href="cinemas.html">Cinemas</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Now Showing</h1>
+            <p>Check out the latest movies playing in our cinemas</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <div class="filter-container">
+        <div class="container">
+            <div class="filter-wrapper">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for movies...">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="filter-box">
+                    <select id="genreFilter">
+                        <option value="">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="horror">Horror</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <select id="cinemaFilter">
+                        <option value="">All Cinemas</option>
+                        <option value="jakarta">Jakarta</option>
+                        <option value="bandung">Bandung</option>
+                        <option value="surabaya">Surabaya</option>
+                        <option value="bali">Bali</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movies Grid -->
+    <section class="now-showing">
+        <div class="container">
+            <div class="movies-grid">
+                <!-- Movie Item 1 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie1.jpg" alt="Interstellar Dreams">
+                        <div class="movie-labels">
+                            <span class="movie-label">NEW</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">Interstellar</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 25m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Sci-Fi</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <p class="movie-description">A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival on a new habitable planet.</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">10:30</span>
+                                <span class="time-slot">13:15</span>
+                                <span class="time-slot">16:00</span>
+                                <span class="time-slot">19:45</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=Interstellar" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Movie Item 2 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie2.jpg" alt="The Last Guardian">
+                        <div class="movie-labels">
+                            <span class="movie-label">IMAX</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">The Avengers: End Game</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 10m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Action</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <p class="movie-description">Continuing Avengers Infinity War, where the events after Thanos managed to get all the infinity stones and destroy 50% of all living things in the universe. Will the Avengers succeed in defeating Thanos?</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">11:00</span>
+                                <span class="time-slot">14:30</span>
+                                <span class="time-slot">17:15</span>
+                                <span class="time-slot">20:00</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=The Avenger: End Game" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Movie Item 3 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie3.jpg" alt="Nobody">
+                        <div class="movie-labels">
+                            <span class="movie-label">4DX</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">Nobody</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 45m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Action</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.78</span>
+                        </div>
+                        <p class="movie-description">Hutch Mansell, a father and husband who is often underestimated and neglected, but when two burglars break into his suburban home one night, Hutch refuses to defend himself or his family, hoping to prevent serious violence.</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">12:00</span>
+                                <span class="time-slot">15:45</span>
+                                <span class="time-slot">19:30</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=Nobody" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Movie Item 4 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie4.jpg" alt="John Wick: Chapter 4">
+                        <div class="movie-labels">
+                            <span class="movie-label">PREMIUM</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">John Wick: Chapter 4</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 30m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Action</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.85</span>
+                        </div>
+                        <p class="movie-description">John Wick finds a way to defeat The High Table. But before he can gain his freedom, Wick must face a new enemy with powerful alliances across the globe! Forcing him to turn old friends into enemies.</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">14:00</span>
+                                <span class="time-slot">16:30</span>
+                                <span class="time-slot">21:15</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=John Wick: Chapter 4" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Movie Item 5 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie5.jpg" alt="Jumbo">
+                        <div class="movie-labels">
+                            <span class="movie-label">SUBTITLE</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">Jumbo</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 05m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Comedy</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <p class="movie-description">a 10 year old orphan boy, Don. His stocky body means he is often called Jumbo. Don was left a book of bedtime stories entitled "Bubble Island" by his father and mother.</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">11:30</span>
+                                <span class="time-slot">15:00</span>
+                                <span class="time-slot">18:45</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=Jumbo" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Movie Item 6 -->
+                <div class="movie-item">
+                    <div class="movie-poster">
+                        <img src="images/movie6.jpg" alt="Dune 2">
+                        <div class="movie-labels">
+                            <span class="movie-label">3D</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <h3 class="movie-title">Dune 2</h3>
+                        <div class="movie-meta">
+                            <span class="movie-info"><i class="fas fa-clock"></i> 2h 15m</span>
+                            <span class="movie-info"><i class="fas fa-film"></i> Adventure</span>
+                            <span class="movie-info"><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <p class="movie-description">Paul Atreides' journey as he allies himself with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.</p>
+                        <div class="showtimes">
+                            <h4 class="showtimes-title">Today's Showtimes:</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">10:00</span>
+                                <span class="time-slot">13:30</span>
+                                <span class="time-slot">17:00</span>
+                                <span class="time-slot">20:30</span>
+                            </div>
+                        </div>
+                        <a href="booking.html?film=Dune 2" class="btn btn-primary" style="width:100%">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-link"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <h2>Stay Updated</h2>
+                    <p>Subscribe to our newsletter for the latest movie releases, promotions, and event updates.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="form-group">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sinéfolis Cinemas</h3>
+                    <p>Premium movie experiences with cutting-edge technology and luxurious comfort.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="now-showing.html">Now Showing</a></li>
+                        <li><a href="promo.html">Promos</a></li>
+                        <li><a href="cinema.html">Cinemas</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Cineplex No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@sinefolis.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sinéfolis Cinemas. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script>
+        // Simple script to handle filter interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // For demonstration purposes - in a real application these would filter actual data
+            const genreFilter = document.getElementById('genreFilter');
+            const cinemaFilter = document.getElementById('cinemaFilter');
+            const searchInput = document.querySelector('.search-box input');
+            
+            // Add event listeners to filters
+            genreFilter.addEventListener('change', applyFilters);
+            cinemaFilter.addEventListener('change', applyFilters);
+            searchInput.addEventListener('input', applyFilters);
+            
+            function applyFilters() {
+                // Just showing a placeholder function
+                console.log("Filters applied:", {
+                    genre: genreFilter.value,
+                    cinema: cinemaFilter.value,
+                    search: searchInput.value
+                });
+                
+                // In a real application, this would filter the movie list or make an API call
+            }
+            
+            // Clicking time slots would trigger booking in real implementation
+            const timeSlots = document.querySelectorAll('.time-slot');
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', function() {
+                    // Example of what might happen in a real app
+                    const movieTitle = this.closest('.movie-item').querySelector('.movie-title').textContent;
+                    const timeSelected = this.textContent;
+                    
+                    console.log(`Selected ${movieTitle} at ${timeSelected}`);
+                    // In a real app, this would redirect to booking page or open a booking modal
+                });
+            });
+        });
+    </script>
+</body>
+</html>

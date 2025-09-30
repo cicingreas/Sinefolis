@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promo Details | Sinéfolis</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .promo-detail-container {
+      max-width: 800px;
+      margin: 100px auto;
+      padding: 30px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    .promo-detail-container h2 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--primary-color);
+    }
+    .promo-detail-container p,
+    .promo-detail-container ul {
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 15px;
+    }
+    .promo-detail-container img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .promo-detail-container ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="container">
+      <div class="logo-container">
+        <a href="index.html" class="logo">
+          <h1>Sinéfolis</h1>
+        </a>
+      </div>
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="now-showing.html">Now Showing</a></li>
+          <li><a href="promo.html" class="active">Promos</a></li>
+          <li><a href="cinemas.html">Cinemas</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container promo-detail-container">
+    <img id="promoImage" src="" alt="Promo Image" />
+    <h2 id="promoTitle"></h2>
+    <p><strong>Promo Period:</strong> <span id="promoPeriod"></span></p>
+    <p id="promoDescription"></p>
+    <h3>Details</h3>
+    <ul id="promoDetails"></ul>
+    <a href="promo.html" class="btn btn-secondary">&larr; Back to Promotions</a>
+  </div>
+
+  <script>
+    const promoData = {
+      "half-price": {
+        title: "Half Price Tuesdays",
+        period: "Until Aug 31, 2025",
+        description: "Enjoy 50% off all movie tickets every Tuesday. Valid for all showtimes and movies.",
+        image: "images/halfprize.jpg",
+        details: [
+          "Valid every Tuesday at all Sinéfolis branches.",
+          "Applicable for 2D, 3D, and IMAX screenings.",
+          "Not valid in combination with other promotions.",
+          "Tickets must be purchased on Tuesday only.",
+          "Maximum 6 tickets per customer."
+        ]
+      },
+      "combo": {
+        title: "Popcorn & Soda Combo",
+        period: "Ongoing",
+        description: "Get a large popcorn and soda combo for just Rp 65.000. Perfect for movie nights!",
+        image: "images/combodeals.jpg",
+        details: [
+          "Available at all concession counters.",
+          "No limit per customer per transaction.",
+          "Offer valid while stocks last.",
+          "Perfect for sharing with friends or family."
+        ]
+      },
+      "members-day": {
+        title: "Members Day Special",
+        period: "Every Thursday",
+        description: "Exclusive for members: Get 2 tickets for the price of 1 every Thursday. Plus free popcorn upgrade!",
+        image: "images/memberpromo.jpg",
+        details: [
+          "Membership card must be presented at purchase.",
+          "One BOGO (Buy One Get One) per member per day.",
+          "Free popcorn upgrade available only at select cinemas.",
+          "Promo valid every Thursday, except public holidays."
+        ]
+      },
+      "early-bird": {
+        title: "Early Bird Special",
+        period: "Daily",
+        description: "25% off all tickets for screenings before 12:00 PM. Start your day with a great movie!",
+        image: "images/earlybird.jpg",
+        details: [
+          "Applicable for shows starting before 12:00 PM.",
+          "Discount applies automatically during checkout.",
+          "Limited seating available per screening.",
+          "Not valid for premieres or special events."
+        ]
+      },
+      "birthday": {
+        title: "Birthday Celebration",
+        period: "Ongoing",
+        description: "Free ticket on your birthday month! Members only - show your ID to claim.",
+        image: "images/birthday.jpg",
+        details: [
+          "Valid during your birthday month only.",
+          "Present valid ID and membership card at the counter.",
+          "One free standard 2D ticket per member.",
+          "Cannot be combined with other offers."
+        ]
+      },
+      "dinner-package": {
+        title: "Dinner & Movie Package",
+        period: "Weekends Only",
+        description: "Complete meal box with your choice of drink and a regular ticket at a special price.",
+        image: "images/dinner.jpg",
+        details: [
+          "Available Saturday and Sunday only.",
+          "Meal includes rice box, drink, and dessert.",
+          "Available at selected Sinéfolis branches.",
+          "Limited packages per day – book early!"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const promoId = params.get('id');
+
+    if (promoId && promoData[promoId]) {
+      const data = promoData[promoId];
+      document.getElementById('promoTitle').textContent = data.title;
+      document.getElementById('promoPeriod').textContent = data.period;
+      document.getElementById('promoDescription').textContent = data.description;
+      document.getElementById('promoImage').src = data.image;
+      document.getElementById('promoImage').alt = data.title;
+      document.getElementById('promoDetails').innerHTML = data.details.map(item => `<li>${item}</li>`).join('');
+    } else {
+      document.querySelector('.promo-detail-container').innerHTML = `
+        <h2>Promo Not Found</h2>
+        <p>Sorry, the promotion you're looking for doesn't exist.</p>
+        <a href="promo.html" class="btn btn-secondary">&larr; Back to Promotions</a>
+      `;
+    }
+  </script>
+</body>
+</html>

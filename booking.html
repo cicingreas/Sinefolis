@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Ticket | Sinéfolis</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Font setup */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    p, label, input, select, button, span {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    main.container {
+      margin-top: 120px;
+    }
+
+    .booking-form {
+      max-width: 500px;
+      margin: 40px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .booking-form label {
+      font-weight: 600;
+    }
+
+    .booking-form input,
+    .booking-form select {
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .screen {
+      text-align: center;
+      background: var(--primary-color);
+      color: white;
+      padding: 10px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .seats-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 10px;
+      justify-items: center;
+      margin-bottom: 20px;
+    }
+
+    .seat {
+      width: 30px;
+      height: 30px;
+      background-color: #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .seat.booked {
+      background-color: #444;
+      cursor: not-allowed;
+    }
+
+    .seat.selected {
+      background-color: var(--primary-color);
+    }
+
+    .seat:hover:not(.booked):not(.selected) {
+      background-color: #aaa;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ticket-summary {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="container">
+    <div class="logo-container">
+      <a href="index.html" class="logo"><h1>Sinéfolis</h1></a>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="now-showing.html">Now Showing</a></li>
+        <li><a href="promo.html">Promos</a></li>
+        <li><a href="cinemas.html">Cinemas</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <a href="now-showing.html" class="back-button">&larr; Back to Now Showing</a>
+
+  <h2>Book Your Ticket</h2>
+
+  <!-- Booking Form -->
+  <form id="bookingForm" class="booking-form">
+    <label for="film">Film:</label>
+    <input type="text" id="film" name="film" readonly>
+
+    <label for="location">Cinema Location:</label>
+    <select id="location" name="location" required>
+      <option value="">Select location</option>
+      <option value="Jakarta">Jakarta</option>
+      <option value="Bandung">Bandung</option>
+      <option value="Surabaya">Surabaya</option>
+      <option value="Bali">Bali</option>
+    </select>
+
+    <label for="cinema">Cinema Name:</label>
+    <select id="cinema" name="cinema" required>
+      <option value="">Select a cinema</option>
+    </select>
+
+    <label for="showtime">Showtime:</label>
+    <select id="showtime" name="showtime" required>
+      <option value="">Select time</option>
+      <option value="10:00">10:00</option>
+      <option value="13:00">13:00</option>
+      <option value="16:00">16:00</option>
+      <option value="19:00">19:00</option>
+    </select>
+
+    <label for="payment">Payment Method:</label>
+    <select id="payment" name="payment" required>
+      <option value="">Choose method</option>
+      <option value="Credit Card">Credit Card</option>
+      <option value="OVO">OVO</option>
+      <option value="GoPay">GoPay</option>
+      <option value="DANA">DANA</option>
+    </select>
+  </form>
+
+  <!-- Seat Selection -->
+  <section class="seat-selection">
+    <h3>Select Your Seats</h3>
+    <div class="screen">SCREEN</div>
+    <div class="seats-grid" id="seatsGrid"></div>
+
+    <div class="legend">
+      <span><span class="seat booked"></span> Booked</span>
+      <span><span class="seat selected"></span> You Use</span>
+      <span><span class="seat"></span> Blank</span>
+    </div>
+  </section>
+
+  <!-- Ticket Summary -->
+  <div class="ticket-summary">
+    <p>Selected Seats: <span id="selectedSeats">None</span></p>
+    <button class="btn btn-primary" onclick="submitBooking()">OK AND GET PAYMENT</button>
+  </div>
+</main>
+
+<script>
+  const rows = ['A','B','C','D','E','F','G','H','I','J'];
+  const cols = 10;
+  const bookedSeats = ['A3', 'B4', 'C5', 'E2', 'F6', 'J3', 'J4'];
+  const selectedSeats = [];
+
+  const cinemaOptions = {
+    Jakarta: ['Cineplex FX', 'Cinema XXI Grand Indonesia', 'CGV Pacific Place'],
+    Bandung: ['Ciwalk XXI', 'Trans Studio XXI', 'CGV Paris Van Java'],
+    Surabaya: ['Tunjungan XXI', 'CGV Marvell City', 'Ciputra World XXI'],
+    Bali: ['Beachwalk XXI', 'Level 21 CGV', 'Lippo Mall Kuta Cinema']
+  };
+
+  function createSeats() {
+    const grid = document.getElementById('seatsGrid');
+    rows.forEach(row => {
+      for (let col = 1; col <= cols; col++) {
+        const seatId = row + col;
+        const seat = document.createElement('div');
+        seat.classList.add('seat');
+        seat.dataset.seat = seatId;
+
+        if (bookedSeats.includes(seatId)) {
+          seat.classList.add('booked');
+        } else {
+          seat.addEventListener('click', () => toggleSeat(seat));
+        }
+
+        grid.appendChild(seat);
+      }
+    });
+  }
+
+  function toggleSeat(seat) {
+    const seatId = seat.dataset.seat;
+    if (seat.classList.contains('selected')) {
+      seat.classList.remove('selected');
+      const index = selectedSeats.indexOf(seatId);
+      if (index > -1) selectedSeats.splice(index, 1);
+    } else {
+      seat.classList.add('selected');
+      selectedSeats.push(seatId);
+    }
+    updateSelected();
+  }
+
+  function updateSelected() {
+    document.getElementById('selectedSeats').textContent = selectedSeats.length ? selectedSeats.join(', ') : 'None';
+  }
+
+  function submitBooking() {
+    const film = document.getElementById('film').value;
+    const location = document.getElementById('location').value;
+    const cinema = document.getElementById('cinema').value;
+    const showtime = document.getElementById('showtime').value;
+    const payment = document.getElementById('payment').value;
+
+    if (!film || !location || !cinema || !showtime || !payment || selectedSeats.length === 0) {
+      alert("Please complete all booking fields and select at least one seat.");
+      return;
+    }
+
+    alert(`Booking confirmed!\n\nFilm: ${film}\nLocation: ${location}\nCinema: ${cinema}\nTime: ${showtime}\nSeats: ${selectedSeats.join(', ')}\nPayment: ${payment}`);
+    // Kirim ke backend atau lanjut ke pembayaran
+  }
+
+  function populateCinemas(location) {
+    const cinemaSelect = document.getElementById('cinema');
+    cinemaSelect.innerHTML = '<option value="">Select a cinema</option>';
+    if (cinemaOptions[location]) {
+      cinemaOptions[location].forEach(cinema => {
+        const opt = document.createElement('option');
+        opt.value = cinema;
+        opt.textContent = cinema;
+        cinemaSelect.appendChild(opt);
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const filmTitle = urlParams.get('film');
+    document.getElementById('film').value = filmTitle || '';
+    createSeats();
+
+    const locationSelect = document.getElementById('location');
+    locationSelect.addEventListener('change', (e) => {
+      populateCinemas(e.target.value);
+    });
+  });
+</script>
+
+</body>
+</html>
